@@ -702,7 +702,7 @@ function ErpShell() {
           product: fertProduct.trim(),
           quantity: Number(fertQty) || 0,
           unit: fertUnit,
-          method: fertMethod,
+          method: fertMethod.trim() || "Drip / Soil",
           estimatedCost: Number(fertEstCost) || 0,
           status: "Planned",
         },
@@ -1772,6 +1772,14 @@ function ErpShell() {
                   </div>
                 </div>
                 <div className="field">
+                  <label>Method</label>
+                  <input
+                    value={fertMethod}
+                    onChange={(e) => setFertMethod(e.target.value)}
+                    placeholder="Drip / Soil"
+                  />
+                </div>
+                <div className="field">
                   <label>Est. Cost (₹)</label>
                   <input type="number" step="0.01" min="0" value={fertEstCost} onChange={(e) => setFertEstCost(e.target.value)} />
                 </div>
@@ -1784,7 +1792,7 @@ function ErpShell() {
                     <tr>
                       <th>Date</th>
                       <th>Crop</th>
-                      <th>Product</th>
+                      <th>Product & Method</th>
                       <th className="num">Est. Cost</th>
                       <th>Status</th>
                       <th>Action</th>
@@ -1795,7 +1803,7 @@ function ErpShell() {
                       <tr key={f.id}>
                         <td>{f.plannedDate}</td>
                         <td>{f.cropNameSnapshot}</td>
-                        <td>{f.product} ({f.quantity} {f.unit})</td>
+                        <td>{f.product} ({f.quantity} {f.unit} • {f.method})</td>
                         <td className="num">{formatINR(f.actualCost ?? f.estimatedCost)}</td>
                         <td>{f.status}</td>
                         <td>
