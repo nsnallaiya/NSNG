@@ -1,4 +1,4 @@
-const CACHE_NAME = "nsn-farms-erp-v3.0.0-dev.3";
+const CACHE_NAME = "nsn-farms-erp-v3.0.0-dev.4";
 const CORE_ASSETS = [
   "./",
   "./index.html",

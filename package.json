@@ -1,7 +1,7 @@
 {
   "name": "nsn-farms-erp",
   "private": true,
-  "version": "3.0.0-dev.3",
+  "version": "3.0.0-dev.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
