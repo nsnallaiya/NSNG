@@ -54,6 +54,7 @@ import {
   Settlement,
 } from "./types";
 import { QuickEntryModal } from "./QuickEntryModal";
+import { auditFarmData } from "./dataQuality";
 import { OpsHub } from "./OpsHub";
 import { DEFAULT_GEMINI_MODEL, diagnoseCropIssueImage } from "./aiClient";
 import {
@@ -618,6 +619,7 @@ function ErpShell() {
 
   const dashboard = useMemo(() => (db ? computeDashboard(db) : null), [db]);
   const balanceSheet = useMemo(() => (db ? computeBalanceSheet(db) : null), [db]);
+  const dataQualityReport = useMemo(() => (db ? auditFarmData(db) : null), [db]);
   const enterpriseReports = useMemo(
     () => (db ? computeEnterpriseReports(db, repFrom, repTo, repCropFilter) : null),
     [db, repFrom, repTo, repCropFilter]
@@ -4503,6 +4505,39 @@ function ErpShell() {
         {/* MASTERS */}
         {tab === "masters" && (
           <>
+            {dataQualityReport && (
+              <section className="card" aria-labelledby="data-quality-title">
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
+                  <div>
+                    <h3 className="card-title" id="data-quality-title">Data Integrity Check</h3>
+                    <p className="muted">Read-only review of IDs, relationships, dates, payroll values and inventory records. No records are changed.</p>
+                    <p className="muted">Last checked: {new Date(dataQualityReport.checkedAt).toLocaleString()}</p>
+                  </div>
+                  <button type="button" className="btn-secondary" onClick={() => exportCsvRows(`nsn-data-integrity-${todayIso()}.csv`, ["Severity", "Code", "Entity", "Record ID", "Issue", "Suggested action"], dataQualityReport.issues.map(i => [i.severity, i.code, i.entity, i.recordId || "", i.message, i.suggestedAction]))}>
+                    <Download size={15} /> Export findings
+                  </button>
+                </div>
+                <div className="kpi-grid" style={{ marginTop: 12 }}>
+                  <div className="kpi-card"><div className="kpi-label">Errors</div><div className="kpi-value neg">{dataQualityReport.counts.errors}</div></div>
+                  <div className="kpi-card"><div className="kpi-label">Warnings</div><div className="kpi-value">{dataQualityReport.counts.warnings}</div></div>
+                  <div className="kpi-card"><div className="kpi-label">Information</div><div className="kpi-value">{dataQualityReport.counts.info}</div></div>
+                </div>
+                {dataQualityReport.issues.length === 0 ? (
+                  <p className="pos" style={{ marginTop: 14 }}><CheckCircle2 size={16} style={{ verticalAlign: "middle" }} /> No integrity issues were detected in the records checked.</p>
+                ) : (
+                  <div className="table-wrap" style={{ marginTop: 14 }}>
+                    <table><thead><tr><th>Severity</th><th>Area</th><th>Record</th><th>Finding</th><th>Suggested action</th></tr></thead>
+                      <tbody>{dataQualityReport.issues.map((issue, index) => (
+                        <tr key={`${issue.code}-${issue.recordId || "none"}-${index}`}>
+                          <td><strong className={issue.severity === "error" ? "neg" : "muted"}>{issue.severity.toUpperCase()}</strong></td>
+                          <td>{issue.entity}</td><td>{issue.recordId || "—"}</td><td>{issue.message}</td><td>{issue.suggestedAction}</td>
+                        </tr>
+                      ))}</tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            )}
             <div className="grid-2">
               <form className="card" onSubmit={saveBlock}>
                 <h3 className="card-title">{editingBlkId ? "Edit Farm Block" : "Add Farm Block (Location & Area)"}</h3>
