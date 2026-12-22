@@ -1,12 +1,13 @@
 {
   "name": "nsn-farms-erp",
   "private": true,
-  "version": "2.5.0",
+  "version": "3.0.0-dev.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:data-quality": "node --experimental-strip-types --test tests/dataQuality.test.ts"
   },
   "dependencies": {
     "jspdf": "^2.5.2",

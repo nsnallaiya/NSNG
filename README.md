@@ -65,3 +65,10 @@ The v2.4.0 release refreshes the interface for a more professional, consistent, 
 - Expense and harvest-revenue ledger entries can be edited from the transaction list; edits retain the original transaction ID.
 - The existing finance reports are retained. Additional reports provide crop-wise performance, block-wise allocation, gate-valve-wise allocation, and a cultivation activity register.
 - Block and valve allocations split crop-linked financial values equally across the crop's linked blocks or valves where more than one is linked. These are estimates; directly tagged cultivation activity costs remain traceable to their recorded valve.
+
+## v3.0 development status
+The current development build is `3.0.0-dev.1`, based on the v2.5.0 application. See `docs/V3_DEVELOPMENT_STATUS.md` for included changes, verification limits and the remaining release gates. This is not yet a production-complete v3.0 release.
+
+
+### v3.0.0-dev.2
+The Masters section now includes a read-only Data Integrity Check with CSV export. Run the focused checks with `npm run test:data-quality` on Node.js 22 or newer. This development build is not yet a production release; see `docs/V3_DEVELOPMENT_STATUS.md` and `docs/VERIFICATION.md`.
